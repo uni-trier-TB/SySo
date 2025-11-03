@@ -1,6 +1,7 @@
 import os
 import re
 import argparse
+import time
 
 def count_lines(file_path):
     with open(file_path, 'r', encoding='utf-8', errors='ignore') as file:
@@ -25,6 +26,10 @@ if __name__ == "__main__":
     parser.add_argument('regex_str', help='Regular expression string to match files')
     
     args = parser.parse_args()
-    total_lines = count_lines_in_all_files(args.folder_path, args.regex_str)
-    print(f'Total number of lines: {total_lines}')
 
+    start_time = time.time()
+    total_lines = count_lines_in_all_files(args.folder_path, args.regex_str)
+    end_time = time.time()  
+
+    print(f'Total number of lines: {total_lines}')    
+    print(f'Time: {end_time - start_time:.4f} Sekunden')
