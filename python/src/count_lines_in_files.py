@@ -1,6 +1,7 @@
 import os
 import re
 import argparse
+import time
 
 def count_lines(file_path):
     with open(file_path, 'r', encoding='utf-8', errors='ignore') as file:
@@ -23,8 +24,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Count lines in all files matching regex in a directory tree.')
     parser.add_argument('folder_path', help='Path to the folder')
     parser.add_argument('regex_str', help='Regular expression string to match files')
+    parser.add_argument('iterations', type=int, default=1,  help='Number of times to run the test (default: 1)')
     
     args = parser.parse_args()
-    total_lines = count_lines_in_all_files(args.folder_path, args.regex_str)
-    print(f'Total number of lines: {total_lines}')
+    iterations = args.iterations
 
+    print(f"Starte mit {iterations} iterations. In Pfad {args.folder_path} für {args.regex_str} - Regulär")
+    total_time = 0
+    for i in range(args.iterations):
+        start_time = time.time() 
+        total_lines = count_lines_in_all_files(args.folder_path, args.regex_str)
+        elapsed_time = time.time() - start_time
+        total_time += elapsed_time
+        print(f'{i+1} Total number of lines: {total_lines} in {elapsed_time:.3f} seconds')
+
+    average_time = total_time / iterations
+    print(f"Average execution time over {iterations} iterations: {average_time:.3f} seconds")
